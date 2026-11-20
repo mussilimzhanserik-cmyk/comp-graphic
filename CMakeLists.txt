@@ -32,3 +32,4 @@ target_link_libraries(common PUBLIC glfw glm::glm)
 
 add_subdirectory(week10)
 add_subdirectory(week11)
+add_subdirectory(week12)
