@@ -57,8 +57,19 @@ void render(const Cube&c,GLuint prog,GLuint lamp,const State&s,float t){
  setMaterial(prog,{{.09f,.11f,.16f},{.18f,.18f,.2f},18},s);auto floor=glm::translate(glm::mat4(1),glm::vec3(0,-2.25f,-11));floor=glm::scale(floor,glm::vec3(8,.12f,26));setModel(prog,floor);glDrawArrays(GL_TRIANGLES,0,36);
  glUseProgram(lamp);setCamera(lamp);auto lm=glm::translate(glm::mat4(1),lp);lm=glm::scale(lm,glm::vec3(.16f));matrix(lamp,"model",lm);v3(lamp,"color",{1,.78f,.52f});glDrawArrays(GL_TRIANGLES,0,36);
 }
-bool captures(GLFWwindow*w,const Cube&c,GLuint p,GLuint l,const std::filesystem::path&dir){resetCamera();camPos={0,.5f,6.4f};front=glm::normalize(glm::vec3(0,-.09f,-1));State s;s.moving=false;bool ok=true;auto shot=[&](const char*n){render(c,p,l,s,0);ok&=saveFrame(dir/(std::string(n)+".png"));glfwSwapBuffers(w);glfwPollEvents();};
- shot("01-light-laboratory");s.blinn=false;shot("02-phong");s.blinn=true;s.mask=false;shot("03-no-specular-mask");s.mask=true;s.attenuation=false;shot("04-no-attenuation");s.attenuation=true;s.spotlight=true;shot("05-soft-spotlight");s.spotlight=false;s.shineScale=.25f;shot("06-low-shininess");s.shineScale=2;shot("07-high-shininess");s.shineScale=1;s.moving=true;shot("08-moving-light");return ok&&noError("srs captures");}
+bool captures(GLFWwindow*w,const Cube&c,GLuint p,GLuint l,const std::filesystem::path&dir){
+ resetCamera();State s;s.moving=false;bool ok=true;
+ auto view=[](glm::vec3 eye,glm::vec3 target,float zoom=45.f){camPos=eye;front=glm::normalize(target-eye);fov=zoom;};
+ auto shot=[&](const char*n,float time=0.f){render(c,p,l,s,time);ok&=saveFrame(dir/(std::string(n)+".png"));glfwSwapBuffers(w);glfwPollEvents();};
+ view({0,.5f,6.4f},{0,-.1f,-4});shot("01-light-laboratory");
+ view({-.2f,.35f,.4f},{0,0,-2.8f},34);s.blinn=false;s.mask=false;shot("02-phong-closeup");
+ view({-3.0f,.2f,.3f},{-2,0,-2.8f},32);s.blinn=true;s.mask=true;shot("03-specular-mask-closeup");
+ view({4.8f,2.1f,2.6f},{0,-1.2f,-13},50);s.mask=false;s.attenuation=false;shot("04-attenuation-corridor");
+ view({0,4.1f,5.5f},{0,-.8f,-6},48);s.attenuation=true;s.spotlight=true;s.mask=true;shot("05-soft-spotlight-top");
+ view({3.1f,.25f,.1f},{4,0,-2.8f},30);s.spotlight=false;s.shineScale=.25f;shot("06-low-shininess-gold");
+ view({4.8f,.55f,.2f},{4,0,-2.8f},27);s.shineScale=2;shot("07-high-shininess-gold");
+ view({-5.5f,1.8f,3.8f},{0,-.2f,-4},52);s.shineScale=1;s.moving=true;shot("08-moving-light-side",2.4f);
+ return ok&&noError("srs captures");}
 }
 int main(int argc,char**argv){GLFWwindow*w=gl_app::start("SRS - Light Laboratory",1280,800,true);if(!w)return 1;prepareWindow(w);int rc=0;if(argc==3){glfwSetFramebufferSizeCallback(w,nullptr);glfwHideWindow(w);}try{Cube c;GLuint p=gl_app::buildProgram(vertexSrc,fragmentSrc),l=gl_app::buildProgram(lampVertex,lampFragment);if(!p||!l)throw std::runtime_error("shader error");
  if(argc==3&&std::string(argv[1])=="--capture")rc=captures(w,c,p,l,argv[2])?0:1;else if(argc==3&&std::string(argv[1])=="--video"){resetCamera();camPos={0,.5f,6.4f};front=glm::normalize(glm::vec3(0,-.09f,-1));State s;for(int i=0;i<300;++i){if(i==180)s.spotlight=true;char n[32];std::snprintf(n,sizeof(n),"frame%04d.png",i);render(c,p,l,s,float(i)/30);if(!saveFrame(std::filesystem::path(argv[2])/n))rc=1;glfwSwapBuffers(w);glfwPollEvents();}}

@@ -118,32 +118,30 @@ week14_srs --video week14-srs/demo/frames
 
 | Blinn–Phong | Phong |
 |---|---|
-| ![Blinn](screenshots/01-light-laboratory.png) | ![Phong](screenshots/02-phong.png) |
+| ![Blinn](screenshots/01-light-laboratory.png) | ![Phong](screenshots/02-phong-closeup.png) |
 
 Blinn–Phong `N·H` қолданады. Phong `V·R` қолданатындықтан, бірдей shininess
 мәнінде дақтың пішіні мен ені өзгереді.
 
 ### Specular mask тәжірибесі
 
-| Mask қосулы | Mask өшірулі |
-|---|---|
-| ![Mask](screenshots/01-light-laboratory.png) | ![Mask жоқ](screenshots/03-no-specular-mask.png) |
+![Mask жақыннан](screenshots/03-specular-mask-closeup.png)
 
-Mask өшірілгенде бүкіл бет бірдей жылтырайды. Қосылғанда шахмат ұяшықтары
-материалдың әр бөлігіндегі жылтырлықты жеке басқарады.
+Жақын ракурста шахмат ұяшықтарының specular үлесін жеке басқаратыны анық көрінеді:
+ашық бөлік толық жылтырайды, қараңғы бөлік көмескі қалады.
 
 ### Attenuation тәжірибесі
 
 | Әлсіреу қосулы | Әлсіреу өшірулі |
 |---|---|
-| ![Attenuation](screenshots/01-light-laboratory.png) | ![Attenuation жоқ](screenshots/04-no-attenuation.png) |
+| ![Attenuation](screenshots/01-light-laboratory.png) | ![Attenuation жоқ](screenshots/04-attenuation-corridor.png) |
 
 Әлсіреу өшірілгенде алыстағы дәліз кубтары табиғи емес түрде жарық болып қалады.
 Қосылғанда олардың жарықтығы квадраттық мүшеге байланысты тез төмендейді.
 
 ### Жұмсақ spotlight
 
-![Spotlight](screenshots/05-soft-spotlight.png)
+![Spotlight](screenshots/05-soft-spotlight-top.png)
 
 Spotlight режимінде diffuse және specular конус интенсивтілігіне көбейтіледі.
 Ambient сақталады, сондықтан конустан тыс объектілер толығымен жоғалмайды.
@@ -152,7 +150,7 @@ Ambient сақталады, сондықтан конустан тыс объе�
 
 | Төмен мән | Жоғары мән |
 |---|---|
-| ![Low](screenshots/06-low-shininess.png) | ![High](screenshots/07-high-shininess.png) |
+| ![Low](screenshots/06-low-shininess-gold.png) | ![High](screenshots/07-high-shininess-gold.png) |
 
 `cos θ = 0.9` үшін:
 
@@ -184,6 +182,10 @@ Ambient сақталады, сондықтан конустан тыс объе�
 аспауын қамтамасыз етеді.
 
 ## Видео
+
+### Қозғалатын жарықтың жанама көрінісі
+
+![Қозғалатын жарық](screenshots/08-moving-light-side.png)
 
 [10 секундтық MP4 демонстрациясын ашу](demo/srs-light-laboratory.mp4)
 
